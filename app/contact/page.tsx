@@ -13,7 +13,7 @@ export default function Contact() {
     setLoading(true)
     const form = e.currentTarget
     const data = new FormData(form)
-    await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+    await fetch('https://formspree.io/f/xbdwwqaz', {
       method: 'POST',
       body: data,
       headers: { Accept: 'application/json' }
