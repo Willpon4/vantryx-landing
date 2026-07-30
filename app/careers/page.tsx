@@ -42,7 +42,7 @@ export default function Careers() {
             <p className="text-[#A0A0A8] text-sm leading-relaxed mb-6">
               If you think you would be a fit for what we are building, send us a note. No formal application — just tell us who you are and what you would bring.
             </p>
-            <a href="mailto:abbibrinson@vantryx.com?subject=Working at Vantryx" className="inline-flex items-center gap-2 text-sm text-[#6366F6] hover:text-[#4F46E5] transition-colors font-medium">Send us a note <ArrowRight size={14} /></a>
+            <a href="mailto:willponczak@vantryx.com?subject=Working at Vantryx" className="inline-flex items-center gap-2 text-sm text-[#6366F6] hover:text-[#4F46E5] transition-colors font-medium">Send us a note <ArrowRight size={14} /></a>
           </motion.div>
         </div>
       </section>

@@ -73,7 +73,7 @@ export default function Products() {
                 className="inline-flex items-center gap-2 px-3 py-1  border border-[#6366F6]/30 bg-[#6366F6]/10 text-[#6366F6] text-xs font-medium mb-4"
               >
                 <span className="w-1.5 h-1.5  bg-[#6366F6]" />
-                Signal Intelligence
+                Intelligence Reporting
               </motion.div>
               <motion.h2
                 initial={{ opacity: 0, y: 16 }}

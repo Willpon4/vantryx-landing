@@ -7,19 +7,38 @@ import { Send } from 'lucide-react'
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setLoading(true)
+    setError(null)
     const form = e.currentTarget
     const data = new FormData(form)
-    await fetch('https://formspree.io/f/xbdwwqaz', {
-      method: 'POST',
-      body: data,
-      headers: { Accept: 'application/json' }
-    })
-    setLoading(false)
-    setSubmitted(true)
+
+    // Honeypot: real users never fill this hidden field. If it has a
+    // value, a bot filled it — pretend success and discard.
+    if (data.get('company_website')) {
+      setLoading(false)
+      setSubmitted(true)
+      return
+    }
+    data.delete('company_website')
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        body: data,
+      })
+      if (!res.ok) throw new Error(`Submission failed (${res.status})`)
+      setSubmitted(true)
+    } catch {
+      setError(
+        "Something went wrong and your request wasn't sent. Please try again, or email us directly."
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -51,28 +70,28 @@ export default function Contact() {
                 <p className="text-[#A0A0A8] text-sm">We'll be in touch within 24 hours.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex flex-col gap-2">
-                    <label className="text-[#A0A0A8] text-xs tracking-widest uppercase">First Name</label>
-                    <input name="firstName" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
+                    <label htmlFor="firstName" className="text-[#A0A0A8] text-xs tracking-widest uppercase">First Name</label>
+                    <input id="firstName" name="firstName" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label className="text-[#A0A0A8] text-xs tracking-widest uppercase">Last Name</label>
-                    <input name="lastName" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
+                    <label htmlFor="lastName" className="text-[#A0A0A8] text-xs tracking-widest uppercase">Last Name</label>
+                    <input id="lastName" name="lastName" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[#A0A0A8] text-xs tracking-widest uppercase">Email</label>
-                  <input name="email" type="email" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
+                  <label htmlFor="email" className="text-[#A0A0A8] text-xs tracking-widest uppercase">Email</label>
+                  <input id="email" name="email" type="email" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[#A0A0A8] text-xs tracking-widest uppercase">Organization</label>
-                  <input name="organization" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
+                  <label htmlFor="organization" className="text-[#A0A0A8] text-xs tracking-widest uppercase">Organization</label>
+                  <input id="organization" name="organization" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[#A0A0A8] text-xs tracking-widest uppercase">Role</label>
-                  <select name="role" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors appearance-none">
+                  <label htmlFor="role" className="text-[#A0A0A8] text-xs tracking-widest uppercase">Role</label>
+                  <select id="role" name="role" required className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors appearance-none">
                     <option value="">Select a role</option>
                     <option value="analyst">Intelligence Analyst</option>
                     <option value="operator">Operator</option>
@@ -82,9 +101,20 @@ export default function Contact() {
                   </select>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[#A0A0A8] text-xs tracking-widest uppercase">Message</label>
-                  <textarea name="message" rows={4} className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors resize-none" />
+                  <label htmlFor="message" className="text-[#A0A0A8] text-xs tracking-widest uppercase">Message</label>
+                  <textarea id="message" name="message" rows={4} className="bg-[#111113] border border-[#1E1E22] px-4 py-3 text-sm text-[#FAFAFA] outline-none focus:border-[#6366F6] transition-colors resize-none" />
                 </div>
+                {/* Honeypot — hidden from humans, bots fill it */}
+                <div aria-hidden="true" className="absolute left-[-9999px] top-[-9999px]">
+                  <label htmlFor="company_website">Company Website</label>
+                  <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+                {error && (
+                  <p role="alert" className="text-sm text-[#F87171] border border-[#F87171]/30 bg-[#F87171]/10 px-4 py-3">
+                    {error} Reach us at{' '}
+                    <a href="mailto:willponczak@vantryx.com" className="underline">willponczak@vantryx.com</a>.
+                  </p>
+                )}
                 <button type="submit" disabled={loading} className="flex items-center justify-center gap-2 px-6 py-3.5 bg-[#6366F6] hover:bg-[#4F46E5] text-white text-sm font-medium transition-colors disabled:opacity-50">
                   {loading ? 'Sending...' : 'Submit Request'}
                   <Send size={14} />
@@ -97,7 +127,7 @@ export default function Contact() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="flex flex-col gap-10">
             <div>
               <p className="text-[#6366F6] text-xs tracking-widest uppercase mb-3">Direct Contact</p>
-              <p className="text-[#FAFAFA] text-sm font-medium">abbibrinson@vantryx.com</p>
+              <p className="text-[#FAFAFA] text-sm font-medium">willponczak@vantryx.com</p>
             </div>
             <div>
               <p className="text-[#6366F6] text-xs tracking-widest uppercase mb-3">What to Expect</p>

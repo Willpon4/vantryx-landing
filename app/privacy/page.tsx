@@ -31,7 +31,7 @@ export default function Privacy() {
               },
               {
                 title: '3. Data Storage',
-                content: 'Form submissions are transmitted via encrypted connection and stored securely. We retain contact information only as long as necessary to respond to your inquiry. You may request deletion of your data at any time by emailing abbibrinson@vantryx.com.'
+                content: 'Form submissions are transmitted via encrypted connection and stored securely. We retain contact information only as long as necessary to respond to your inquiry. You may request deletion of your data at any time by emailing willponczak@vantryx.com.'
               },
               {
                 title: '4. Security',
@@ -39,7 +39,7 @@ export default function Privacy() {
               },
               {
                 title: '5. Contact',
-                content: 'For any privacy-related questions or requests, contact us at abbibrinson@vantryx.com. We will respond within 48 hours.'
+                content: 'For any privacy-related questions or requests, contact us at willponczak@vantryx.com. We will respond within 48 hours.'
               },
             ].map(({ title, content }) => (
               <div key={title} className="border-t border-[#1E1E22] pt-8">

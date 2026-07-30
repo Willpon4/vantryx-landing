@@ -51,7 +51,7 @@ export default function Terms() {
               },
               {
                 title: '8. Contact',
-                content: 'For questions about these terms, contact us at abbibrinson@vantryx.com.'
+                content: 'For questions about these terms, contact us at willponczak@vantryx.com.'
               },
             ].map(({ title, content }) => (
               <div key={title} className="border-t border-[#1E1E22] pt-8">

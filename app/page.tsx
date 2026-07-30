@@ -46,10 +46,18 @@ export default function Home() {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover"
+          preload="metadata"
+          poster="/images/hero-poster.jpg"
+          className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden"
         >
           <source src="/video/hero.mp4" type="video/mp4" />
         </video>
+        {/* Static fallback for users with reduced-motion preference */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden motion-reduce:block bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/hero-poster.jpg')" }}
+        />
 
         {/* Overlays */}
         <div className="absolute inset-0 bg-[#0A0A0B]/70" />
@@ -66,7 +74,7 @@ export default function Home() {
             className="inline-flex items-center gap-2 px-3 py-1.5  border border-[#6366F6]/30 bg-[#6366F6]/10 text-[#6366F6] text-xs font-medium mb-8"
           >
             <span className="w-1.5 h-1.5  bg-[#6366F6] animate-pulse" />
-            Signal Intelligence Platform
+            Intelligence for disconnected environments
           </motion.div>
 
           {/* Headline */}

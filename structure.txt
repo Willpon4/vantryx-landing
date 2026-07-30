@@ -1,0 +1,57 @@
+.
+├── AGENTS.md
+├── app
+│   ├── about
+│   │   └── page.tsx
+│   ├── blog
+│   │   └── page.tsx
+│   ├── careers
+│   │   └── page.tsx
+│   ├── contact
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── privacy
+│   │   └── page.tsx
+│   ├── products
+│   │   └── page.tsx
+│   ├── security
+│   │   └── page.tsx
+│   └── terms
+│       └── page.tsx
+├── CLAUDE.md
+├── components
+│   ├── Footer.tsx
+│   ├── Header.tsx
+│   └── ui
+│       ├── button.tsx
+│       ├── input.tsx
+│       ├── label.tsx
+│       ├── select.tsx
+│       └── textarea.tsx
+├── components.json
+├── eslint.config.mjs
+├── lib
+│   └── utils.ts
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── public
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── images
+│   │   └── vantryx-logo.png
+│   ├── next.svg
+│   ├── vercel.svg
+│   ├── video
+│   │   └── hero.mp4
+│   └── window.svg
+├── README.md
+├── structure.txt
+└── tsconfig.json
+
+16 directories, 39 files

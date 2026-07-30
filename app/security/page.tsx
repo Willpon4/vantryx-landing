@@ -45,7 +45,7 @@ export default function Security() {
             <p className="text-[#A0A0A8] text-sm leading-relaxed mb-6">
               If you discover a security vulnerability in any Vantryx product, please report it directly to our security team. We respond to all reports within 24 hours and do not take legal action against good-faith researchers.
             </p>
-            <a href="mailto:abbibrinson@vantryx.com?subject=Security Vulnerability Report" className="inline-flex items-center gap-2 text-sm text-[#6366F6] hover:text-[#4F46E5] transition-colors font-medium">
+            <a href="mailto:willponczak@vantryx.com?subject=Security Vulnerability Report" className="inline-flex items-center gap-2 text-sm text-[#6366F6] hover:text-[#4F46E5] transition-colors font-medium">
               Report a vulnerability <ArrowRight size={14} />
             </a>
 
