@@ -5,13 +5,13 @@ import { motion } from 'framer-motion'
 export default function Privacy() {
   return (
     <div className="pt-24">
-      <section className="py-20 px-6 border-b border-[#1E1E22]">
+      <section className="py-20 px-6 border-b border-line">
         <div className="max-w-6xl mx-auto">
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[#6366F6] text-xs font-medium tracking-widest uppercase mb-4">Legal</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-4xl md:text-5xl font-bold text-[#FAFAFA] leading-tight">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-accent text-xs font-medium tracking-widest uppercase mb-4">Legal</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
             Privacy Policy
           </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-[#52525B] text-sm mt-4">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-subtle text-sm mt-4">
             Last updated: April 2026
           </motion.p>
         </div>
@@ -42,9 +42,9 @@ export default function Privacy() {
                 content: 'For any privacy-related questions or requests, contact us at willponczak@vantryx.com. We will respond within 48 hours.'
               },
             ].map(({ title, content }) => (
-              <div key={title} className="border-t border-[#1E1E22] pt-8">
-                <h2 className="text-[#FAFAFA] font-semibold mb-3">{title}</h2>
-                <p className="text-[#A0A0A8] text-sm leading-relaxed">{content}</p>
+              <div key={title} className="border-t border-line pt-8">
+                <h2 className="text-foreground font-semibold mb-3">{title}</h2>
+                <p className="text-muted text-sm leading-relaxed">{content}</p>
               </div>
             ))}
           </motion.div>

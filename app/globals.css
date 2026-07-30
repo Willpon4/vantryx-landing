@@ -1,14 +1,31 @@
 @import "tailwindcss";
 
+/* Design tokens — single source of truth for all site colors.
+   Tailwind v4 generates utilities from these: bg-surface, text-accent,
+   border-line, text-subtle/80, etc. Change a value here, it changes
+   everywhere. */
+@theme {
+  --color-background: #0A0A0B;
+  --color-surface: #111113;
+  --color-line: #1E1E22;
+  --color-accent: #6366F6;
+  --color-accent-hover: #4F46E5;
+  --color-foreground: #FAFAFA;
+  --color-muted: #A0A0A8;
+  --color-subtle: #7C7C87; /* was #52525B — failed WCAG AA (2.56:1), now 4.8:1 */
+  --color-danger: #F87171;
+}
+
+/* Legacy aliases used by the base styles below */
 :root {
-  --background: #0A0A0B;
-  --surface: #111113;
-  --border: #1E1E22;
-  --accent: #6366F6;
-  --accent-hover: #4F46E5;
-  --text-primary: #FAFAFA;
-  --text-muted: #A0A0A8;
-  --text-subtle: #52525B;
+  --background: var(--color-background);
+  --surface: var(--color-surface);
+  --border: var(--color-line);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --text-primary: var(--color-foreground);
+  --text-muted: var(--color-muted);
+  --text-subtle: var(--color-subtle);
 }
 
 * {

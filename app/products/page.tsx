@@ -32,13 +32,13 @@ export default function Products() {
     <div className="pt-24">
 
       {/* ── PAGE HEADER ──────────────────────────── */}
-      <section className="py-20 px-6 border-b border-[#1E1E22]">
+      <section className="py-20 px-6 border-b border-line">
         <div className="max-w-6xl mx-auto">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="text-[#6366F6] text-xs font-medium tracking-widest uppercase mb-4"
+            className="text-accent text-xs font-medium tracking-widest uppercase mb-4"
           >
             Products
           </motion.p>
@@ -46,7 +46,7 @@ export default function Products() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-[#FAFAFA] max-w-2xl leading-tight"
+            className="text-4xl md:text-5xl font-bold text-foreground max-w-2xl leading-tight"
           >
             Two products. One mission.
           </motion.h1>
@@ -54,7 +54,7 @@ export default function Products() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-[#A0A0A8] mt-4 max-w-xl leading-relaxed"
+            className="text-muted mt-4 max-w-xl leading-relaxed"
           >
             Built for operators who need intelligence in environments where existing tools stop working.
           </motion.p>
@@ -62,7 +62,7 @@ export default function Products() {
       </section>
 
       {/* ── SCOUT ────────────────────────────────── */}
-      <section id="scout" className="py-24 px-6 border-b border-[#1E1E22]">
+      <section id="scout" className="py-24 px-6 border-b border-line">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
@@ -70,9 +70,9 @@ export default function Products() {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-3 py-1  border border-[#6366F6]/30 bg-[#6366F6]/10 text-[#6366F6] text-xs font-medium mb-4"
+                className="inline-flex items-center gap-2 px-3 py-1  border border-accent/30 bg-accent/10 text-accent text-xs font-medium mb-4"
               >
-                <span className="w-1.5 h-1.5  bg-[#6366F6]" />
+                <span className="w-1.5 h-1.5  bg-accent" />
                 Intelligence Reporting
               </motion.div>
               <motion.h2
@@ -80,7 +80,7 @@ export default function Products() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="text-3xl md:text-4xl font-bold text-[#FAFAFA]"
+                className="text-3xl md:text-4xl font-bold text-foreground"
               >
                 SCOUT
               </motion.h2>
@@ -89,20 +89,20 @@ export default function Products() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-[#A0A0A8] mt-3 max-w-lg leading-relaxed"
+                className="text-muted mt-3 max-w-lg leading-relaxed"
               >
                 An open-source signal intelligence platform that ingests signals from across the information environment and synthesizes them into finished intelligence reports — offline, in any language, with full provenance.
               </motion.p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5  border border-[#1E1E22] text-[#A0A0A8] hover:text-[#FAFAFA] hover:border-[#52525B] text-sm font-medium transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5  border border-line text-muted hover:text-foreground hover:border-subtle text-sm font-medium transition-all shrink-0"
             >
               Request Demo <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#1E1E22]">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
             {scoutFeatures.map((f, i) => {
               const Icon = f.icon
               return (
@@ -113,13 +113,13 @@ export default function Products() {
                   whileInView="visible"
                   viewport={{ once: true }}
                   variants={fadeUp}
-                  className="bg-[#0A0A0B] p-6 hover:bg-[#111113] transition-colors"
+                  className="bg-background p-6 hover:bg-surface transition-colors"
                 >
-                  <div className="w-9 h-9  bg-[#6366F6]/10 border border-[#6366F6]/20 flex items-center justify-center mb-4">
-                    <Icon size={16} className="text-[#6366F6]" />
+                  <div className="w-9 h-9  bg-accent/10 border border-accent/20 flex items-center justify-center mb-4">
+                    <Icon size={16} className="text-accent" />
                   </div>
-                  <h3 className="text-[#FAFAFA] text-sm font-semibold mb-2">{f.label}</h3>
-                  <p className="text-[#A0A0A8] text-xs leading-relaxed">{f.description}</p>
+                  <h3 className="text-foreground text-sm font-semibold mb-2">{f.label}</h3>
+                  <p className="text-muted text-xs leading-relaxed">{f.description}</p>
                 </motion.div>
               )
             })}
@@ -128,7 +128,7 @@ export default function Products() {
       </section>
 
       {/* ── RELAY ────────────────────────────────── */}
-      <section id="relay" className="py-24 px-6 border-b border-[#1E1E22]">
+      <section id="relay" className="py-24 px-6 border-b border-line">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
@@ -136,9 +136,9 @@ export default function Products() {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-3 py-1  border border-[#6366F6]/30 bg-[#6366F6]/10 text-[#6366F6] text-xs font-medium mb-4"
+                className="inline-flex items-center gap-2 px-3 py-1  border border-accent/30 bg-accent/10 text-accent text-xs font-medium mb-4"
               >
-                <span className="w-1.5 h-1.5  bg-[#6366F6] animate-pulse" />
+                <span className="w-1.5 h-1.5  bg-accent animate-pulse" />
                 Edge Communications
               </motion.div>
               <motion.h2
@@ -146,7 +146,7 @@ export default function Products() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="text-3xl md:text-4xl font-bold text-[#FAFAFA]"
+                className="text-3xl md:text-4xl font-bold text-foreground"
               >
                 RELAY
               </motion.h2>
@@ -155,19 +155,19 @@ export default function Products() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-[#A0A0A8] mt-3 max-w-lg leading-relaxed"
+                className="text-muted mt-3 max-w-lg leading-relaxed"
               >
                 RELAY is a real-time situational awareness platform for emergency incident commanders. It ingests signals from CAD systems, radio traffic, 911 transcripts, social media, and weather alerts — correlates them automatically — and delivers a single live operational picture to the commander's phone. One screen. Every agency. Every incident type.              </motion.p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5  border border-[#1E1E22] text-[#A0A0A8] hover:text-[#FAFAFA] hover:border-[#52525B] text-sm font-medium transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5  border border-line text-muted hover:text-foreground hover:border-subtle text-sm font-medium transition-all shrink-0"
             >
               Request Demo <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#1E1E22]">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
             {relayFeatures.map((f, i) => {
               const Icon = f.icon
               return (
@@ -178,13 +178,13 @@ export default function Products() {
                   whileInView="visible"
                   viewport={{ once: true }}
                   variants={fadeUp}
-                  className="bg-[#0A0A0B] p-6 hover:bg-[#111113] transition-colors"
+                  className="bg-background p-6 hover:bg-surface transition-colors"
                 >
-                  <div className="w-9 h-9  bg-[#6366F6]/10 border border-[#6366F6]/20 flex items-center justify-center mb-4">
-                    <Icon size={16} className="text-[#6366F6]" />
+                  <div className="w-9 h-9  bg-accent/10 border border-accent/20 flex items-center justify-center mb-4">
+                    <Icon size={16} className="text-accent" />
                   </div>
-                  <h3 className="text-[#FAFAFA] text-sm font-semibold mb-2">{f.label}</h3>
-                  <p className="text-[#A0A0A8] text-xs leading-relaxed">{f.description}</p>
+                  <h3 className="text-foreground text-sm font-semibold mb-2">{f.label}</h3>
+                  <p className="text-muted text-xs leading-relaxed">{f.description}</p>
                 </motion.div>
               )
             })}
@@ -200,7 +200,7 @@ export default function Products() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-3xl font-bold text-[#FAFAFA] mb-4"
+            className="text-3xl font-bold text-foreground mb-4"
           >
             See both products in action.
           </motion.h2>
@@ -209,13 +209,13 @@ export default function Products() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[#A0A0A8] mb-8"
+            className="text-muted mb-8"
           >
             Request a demo and we'll walk you through SCOUT and RELAY running in a denied environment scenario.
           </motion.p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5  bg-[#6366F6] hover:bg-[#4F46E5] text-white font-medium transition-all duration-200 hover:gap-3"
+            className="inline-flex items-center gap-2 px-8 py-3.5  bg-accent hover:bg-accent-hover text-white font-medium transition-all duration-200 hover:gap-3"
           >
             Request a Demo <ArrowRight size={16} />
           </Link>

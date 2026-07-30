@@ -60,8 +60,8 @@ export default function Home() {
         />
 
         {/* Overlays */}
-        <div className="absolute inset-0 bg-[#0A0A0B]/70" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0A0A0B]" />
+        <div className="absolute inset-0 bg-background/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
         {/* Content */}
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-24">
@@ -71,9 +71,9 @@ export default function Home() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="inline-flex items-center gap-2 px-3 py-1.5  border border-[#6366F6]/30 bg-[#6366F6]/10 text-[#6366F6] text-xs font-medium mb-8"
+            className="inline-flex items-center gap-2 px-3 py-1.5  border border-accent/30 bg-accent/10 text-accent text-xs font-medium mb-8"
           >
-            <span className="w-1.5 h-1.5  bg-[#6366F6] animate-pulse" />
+            <span className="w-1.5 h-1.5  bg-accent animate-pulse" />
             Intelligence for disconnected environments
           </motion.div>
 
@@ -83,11 +83,11 @@ export default function Home() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-5xl md:text-7xl font-bold text-[#FAFAFA] leading-[1.1] tracking-tight mb-6"
+            className="text-5xl md:text-7xl font-bold text-foreground leading-[1.1] tracking-tight mb-6"
           >
             Intelligence that works
             <br />
-            <span className="text-[#6366F6]">where connectivity doesn't.</span>
+            <span className="text-accent">where connectivity doesn't.</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -96,7 +96,7 @@ export default function Home() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-lg md:text-xl text-[#A0A0A8] max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed"
           >
             SCOUT ingests open-source signals across any language, synthesizes them into
             finished intelligence reports, and delivers them to operators — with or without
@@ -113,14 +113,14 @@ export default function Home() {
           >
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3  bg-[#6366F6] hover:bg-[#4F46E5] text-white font-medium transition-all duration-200 hover:gap-3"
+              className="inline-flex items-center gap-2 px-6 py-3  bg-accent hover:bg-accent-hover text-white font-medium transition-all duration-200 hover:gap-3"
             >
               Request a Demo
               <ArrowRight size={16} />
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3  border border-[#1E1E22] text-[#A0A0A8] hover:text-[#FAFAFA] hover:border-[#52525B] font-medium transition-all duration-200"
+              className="inline-flex items-center gap-2 px-6 py-3  border border-line text-muted hover:text-foreground hover:border-subtle font-medium transition-all duration-200"
             >
               Learn More
             </Link>
@@ -134,8 +134,8 @@ export default function Home() {
           transition={{ delay: 1.5, duration: 1 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-[#52525B] text-xs tracking-widest uppercase">Scroll</span>
-          <div className="w-px h-8 bg-gradient-to-b from-[#52525B] to-transparent" />
+          <span className="text-subtle text-xs tracking-widest uppercase">Scroll</span>
+          <div className="w-px h-8 bg-gradient-to-b from-subtle to-transparent" />
         </motion.div>
       </section>
 
@@ -148,7 +148,7 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-[#6366F6] text-xs font-medium tracking-widest uppercase mb-4"
+            className="text-accent text-xs font-medium tracking-widest uppercase mb-4"
           >
             Built Different
           </motion.p>
@@ -158,12 +158,12 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl md:text-4xl font-bold text-[#FAFAFA] mb-16 max-w-xl"
+            className="text-3xl md:text-4xl font-bold text-foreground mb-16 max-w-xl"
           >
             Designed for environments where other tools stop working.
           </motion.h2>
 
-          <div className="grid md:grid-cols-3 gap-px bg-[#1E1E22]">
+          <div className="grid md:grid-cols-3 gap-px bg-line">
             {features.map((feature, i) => {
               const Icon = feature.icon
               return (
@@ -173,13 +173,13 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className="bg-[#0A0A0B] p-8 hover:bg-[#111113] transition-colors"
+                  className="bg-background p-8 hover:bg-surface transition-colors"
                 >
-                  <div className="w-10 h-10  bg-[#6366F6]/10 border border-[#6366F6]/20 flex items-center justify-center mb-5">
-                    <Icon size={18} className="text-[#6366F6]" />
+                  <div className="w-10 h-10  bg-accent/10 border border-accent/20 flex items-center justify-center mb-5">
+                    <Icon size={18} className="text-accent" />
                   </div>
-                  <h3 className="text-[#FAFAFA] font-semibold mb-3">{feature.title}</h3>
-                  <p className="text-[#A0A0A8] text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-foreground font-semibold mb-3">{feature.title}</h3>
+                  <p className="text-muted text-sm leading-relaxed">{feature.description}</p>
                 </motion.div>
               )
             })}
@@ -188,14 +188,14 @@ export default function Home() {
       </section>
 
       {/* ── CTA BAND ─────────────────────────────── */}
-      <section className="py-24 px-6 border-t border-[#1E1E22]">
+      <section className="py-24 px-6 border-t border-line">
         <div className="max-w-4xl mx-auto text-center">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-3xl md:text-4xl font-bold text-[#FAFAFA] mb-4"
+            className="text-3xl md:text-4xl font-bold text-foreground mb-4"
           >
             Ready to see it in action?
           </motion.h2>
@@ -204,7 +204,7 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[#A0A0A8] mb-8"
+            className="text-muted mb-8"
           >
             Request a demo and we'll show you SCOUT running in a denied environment.
           </motion.p>
@@ -216,7 +216,7 @@ export default function Home() {
           >
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5  bg-[#6366F6] hover:bg-[#4F46E5] text-white font-medium transition-all duration-200 hover:gap-3"
+              className="inline-flex items-center gap-2 px-8 py-3.5  bg-accent hover:bg-accent-hover text-white font-medium transition-all duration-200 hover:gap-3"
             >
               Request a Demo
               <ArrowRight size={16} />
