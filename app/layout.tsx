@@ -8,8 +8,22 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Vantryx',
-  description: 'Intelligence that works where connectivity doesn\'t.',
+  metadataBase: new URL('https://vantryx.com'),
+  title: {
+    default: 'Vantryx — Intelligence for disconnected environments',
+    template: '%s | Vantryx',
+  },
+  description: "Intelligence that works where connectivity doesn't.",
+  openGraph: {
+    type: 'website',
+    siteName: 'Vantryx',
+    url: 'https://vantryx.com',
+    images: [{ url: '/images/og.png', width: 1200, height: 630, alt: 'Vantryx' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/images/og.png'],
+  },
 }
 
 export default function RootLayout({
