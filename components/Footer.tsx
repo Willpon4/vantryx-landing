@@ -29,6 +29,7 @@ export default function Footer() {
               <p className="text-foreground text-xs font-semibold tracking-wider uppercase">Products</p>
               <Link href="/products#scout" className="text-xs text-subtle hover:text-muted transition-colors">SCOUT</Link>
               <Link href="/products#relay" className="text-xs text-subtle hover:text-muted transition-colors">RELAY</Link>
+              <Link href="/release-notes" className="text-xs text-subtle hover:text-muted transition-colors">Release Notes</Link>
             </div>
             <div className="flex flex-col gap-3">
               <p className="text-foreground text-xs font-semibold tracking-wider uppercase">Legal</p>
