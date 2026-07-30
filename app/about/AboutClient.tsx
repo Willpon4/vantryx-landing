@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import SubscribeForm from '@/components/SubscribeForm'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -94,6 +95,23 @@ export default function AboutClient() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 border-t border-line">
+        <div className="max-w-6xl mx-auto">
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-accent text-xs font-medium tracking-widest uppercase mb-4">
+            Stay in the loop
+          </motion.p>
+          <motion.h2 initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-3xl font-bold text-foreground mb-4">
+            Follow what we ship.
+          </motion.h2>
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-muted mb-8 max-w-lg">
+            Release notes in your inbox once or twice a month. No marketing blasts, one-click unsubscribe.
+          </motion.p>
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+            <SubscribeForm />
+          </motion.div>
         </div>
       </section>
 

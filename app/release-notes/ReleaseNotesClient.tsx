@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Rss, ArrowRight } from 'lucide-react'
+import SubscribeForm from '@/components/SubscribeForm'
 import { formatDate, type Product } from '@/lib/release-notes-shared'
 
 import type { ReleaseNoteMeta as NoteMeta } from '@/lib/release-notes-shared'
@@ -29,13 +30,15 @@ export default function ReleaseNotesClient({ notes }: { notes: NoteMeta[] }) {
             New capabilities, improvements, and fixes across SCOUT and RELAY — updated
             once or twice a month.
           </motion.p>
-          <motion.a
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-            href="/release-notes/feed.xml"
-            className="inline-flex items-center gap-2 mt-6 text-sm text-subtle hover:text-muted transition-colors"
-          >
-            <Rss size={14} /> Subscribe via RSS
-          </motion.a>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-8">
+            <SubscribeForm />
+            <a
+              href="/release-notes/feed.xml"
+              className="inline-flex items-center gap-2 mt-4 text-sm text-subtle hover:text-muted transition-colors"
+            >
+              <Rss size={14} /> Or subscribe via RSS
+            </a>
+          </motion.div>
         </div>
       </section>
 
