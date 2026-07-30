@@ -30,6 +30,9 @@ export default function Header() {
           <Link href="/products" className="text-sm text-muted hover:text-foreground transition-colors">
             Products
           </Link>
+          <Link href="/release-notes" className="text-sm text-muted hover:text-foreground transition-colors">
+            Release Notes
+          </Link>
           <Link href="/about" className="text-sm text-muted hover:text-foreground transition-colors">
             About
           </Link>
@@ -57,6 +60,9 @@ export default function Header() {
         <div className="md:hidden border-t border-line bg-background px-6 py-4 flex flex-col gap-4">
           <Link href="/products" className="text-sm text-muted" onClick={() => setOpen(false)}>
             Products
+          </Link>
+          <Link href="/release-notes" className="text-sm text-muted" onClick={() => setOpen(false)}>
+            Release Notes
           </Link>
           <Link href="/about" className="text-sm text-muted" onClick={() => setOpen(false)}>
             About
