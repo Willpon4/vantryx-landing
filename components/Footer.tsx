@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-line pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-subtle">© 2026 Vantryx Inc. All rights reserved.</p>
+          <p className="text-xs text-subtle">© 2026 Vantryx, LLC. All rights reserved.</p>
           <p className="text-xs text-subtle">Built for operators. Designed for the edge.</p>
         </div>
       </div>

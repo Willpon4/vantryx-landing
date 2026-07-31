@@ -31,7 +31,7 @@ export default function TermsClient() {
               },
               {
                 title: '3. Intellectual Property',
-                content: 'All content on this site — including text, graphics, logos, and software — is the property of Vantryx Inc. and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without explicit written permission.'
+                content: 'All content on this site — including text, graphics, logos, and software — is the property of Vantryx, LLC and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without explicit written permission.'
               },
               {
                 title: '4. Products and Services',

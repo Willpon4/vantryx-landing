@@ -73,7 +73,7 @@ const token = await getToken()
 let sent = 0, failed = 0
 for (const email of subs) {
   const unsubUrl = `${BASE}/api/newsletter/unsubscribe?token=${unsubToken(email)}`
-  const postal = NEWSLETTER_POSTAL_ADDRESS ? `<br>Vantryx Inc. · ${esc(NEWSLETTER_POSTAL_ADDRESS)}` : ''
+  const postal = NEWSLETTER_POSTAL_ADDRESS ? `<br>Vantryx, LLC · ${esc(NEWSLETTER_POSTAL_ADDRESS)}` : ''
   const html = `
 <div style="background:#0A0A0B;color:#FAFAFA;padding:32px;font-family:system-ui,-apple-system,sans-serif">
   <p style="color:#6366F6;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 12px">Vantryx Release Notes</p>
@@ -85,7 +85,7 @@ for (const email of subs) {
     <a href="${unsubUrl}" style="color:#7C7C87">Unsubscribe</a>${postal}
   </p>
 </div>`
-  const text = `${data.title}\n\n${data.summary}\n\nRead: ${url}\n\nUnsubscribe: ${unsubUrl}${NEWSLETTER_POSTAL_ADDRESS ? `\nVantryx Inc. · ${NEWSLETTER_POSTAL_ADDRESS}` : ''}`
+  const text = `${data.title}\n\n${data.summary}\n\nRead: ${url}\n\nUnsubscribe: ${unsubUrl}${NEWSLETTER_POSTAL_ADDRESS ? `\nVantryx, LLC · ${NEWSLETTER_POSTAL_ADDRESS}` : ''}`
   const message = {
     subject: `${data.title} — Vantryx Release Notes`,
     body: { contentType: 'HTML', content: html },
