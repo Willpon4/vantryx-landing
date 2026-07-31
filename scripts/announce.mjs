@@ -5,7 +5,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import matter from 'gray-matter'
-import Database from 'better-sqlite3'
 
 // ---- load .env.local (no dotenv dependency) ----
 const envPath = path.join(process.cwd(), '.env.local')
@@ -41,9 +40,10 @@ if (!data.title || !data.summary) { console.error('Note missing title/summary fr
 const url = `${BASE}/release-notes/${slug}`
 
 // ---- subscribers ----
-const dbPath = NEWSLETTER_DB_PATH ?? path.join(process.cwd(), 'data', 'subscribers.db')
-const db = new Database(dbPath, { readonly: true })
-const subs = db.prepare(`SELECT email FROM subscribers WHERE status='confirmed'`).all().map(r => r.email)
+const dbPath = NEWSLETTER_DB_PATH ?? path.join(process.cwd(), 'data', 'subscribers.json')
+let store = {}
+try { store = JSON.parse(fs.readFileSync(dbPath, 'utf8')) } catch { /* empty */ }
+const subs = Object.keys(store).filter(e => store[e].status === 'confirmed')
 console.log(`Note: "${data.title}"  →  ${subs.length} confirmed subscriber(s)`)
 if (subs.length === 0) { console.log('Nothing to send.'); process.exit(0) }
 

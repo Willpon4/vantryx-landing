@@ -1,67 +1,71 @@
-import Database from 'better-sqlite3'
 import fs from 'fs'
 import path from 'path'
 
-// SQLite lives OUTSIDE the repo in production (survives deploys):
-// set NEWSLETTER_DB_PATH=/home/ubuntu/vantryx-data/subscribers.db
+// Subscriber store: plain JSON file with atomic writes (temp file + rename).
+// Safe for our deployment: single pm2 fork process, low write volume.
+// Production path (outside repo, survives deploys):
+//   NEWSLETTER_DB_PATH=/home/ubuntu/vantryx-data/subscribers.json
+
 const DB_PATH =
-  process.env.NEWSLETTER_DB_PATH ?? path.join(process.cwd(), 'data', 'subscribers.db')
+  process.env.NEWSLETTER_DB_PATH ?? path.join(process.cwd(), 'data', 'subscribers.json')
 
-let db: Database.Database | null = null
+type Status = 'pending' | 'confirmed' | 'unsubscribed'
 
-function getDb(): Database.Database {
-  if (db) return db
+interface Subscriber {
+  status: Status
+  created_at: string
+  confirmed_at?: string
+  unsubscribed_at?: string
+}
+
+type Store = Record<string, Subscriber>
+
+function load(): Store {
+  try {
+    return JSON.parse(fs.readFileSync(DB_PATH, 'utf8')) as Store
+  } catch {
+    return {}
+  }
+}
+
+function save(store: Store): void {
   fs.mkdirSync(path.dirname(DB_PATH), { recursive: true })
-  db = new Database(DB_PATH)
-  db.pragma('journal_mode = WAL')
-  db.exec(`CREATE TABLE IF NOT EXISTS subscribers (
-    email TEXT PRIMARY KEY,
-    status TEXT NOT NULL CHECK (status IN ('pending','confirmed','unsubscribed')),
-    created_at TEXT NOT NULL DEFAULT (datetime('now')),
-    confirmed_at TEXT,
-    unsubscribed_at TEXT
-  )`)
-  return db
+  const tmp = `${DB_PATH}.tmp`
+  fs.writeFileSync(tmp, JSON.stringify(store, null, 2), { mode: 0o600 })
+  fs.renameSync(tmp, DB_PATH) // atomic on same filesystem
 }
 
 export function upsertPending(email: string): 'created' | 'already_confirmed' {
-  const d = getDb()
+  const store = load()
   const e = email.toLowerCase()
-  const row = d.prepare('SELECT status FROM subscribers WHERE email = ?').get(e) as
-    | { status: string }
-    | undefined
-  if (row?.status === 'confirmed') return 'already_confirmed'
-  d.prepare(
-    `INSERT INTO subscribers (email, status) VALUES (?, 'pending')
-     ON CONFLICT(email) DO UPDATE SET status='pending'`
-  ).run(e)
+  if (store[e]?.status === 'confirmed') return 'already_confirmed'
+  store[e] = {
+    status: 'pending',
+    created_at: store[e]?.created_at ?? new Date().toISOString(),
+  }
+  save(store)
   return 'created'
 }
 
 export function confirmSubscriber(email: string): boolean {
-  const info = getDb()
-    .prepare(
-      `UPDATE subscribers SET status='confirmed', confirmed_at=datetime('now')
-       WHERE email = ? AND status != 'confirmed'`
-    )
-    .run(email.toLowerCase())
-  return info.changes > 0
+  const store = load()
+  const e = email.toLowerCase()
+  if (!store[e] || store[e].status === 'confirmed') return false
+  store[e] = { ...store[e], status: 'confirmed', confirmed_at: new Date().toISOString() }
+  save(store)
+  return true
 }
 
 export function unsubscribe(email: string): boolean {
-  const info = getDb()
-    .prepare(
-      `UPDATE subscribers SET status='unsubscribed', unsubscribed_at=datetime('now')
-       WHERE email = ?`
-    )
-    .run(email.toLowerCase())
-  return info.changes > 0
+  const store = load()
+  const e = email.toLowerCase()
+  if (!store[e]) return false
+  store[e] = { ...store[e], status: 'unsubscribed', unsubscribed_at: new Date().toISOString() }
+  save(store)
+  return true
 }
 
 export function listConfirmed(): string[] {
-  return (
-    getDb().prepare(`SELECT email FROM subscribers WHERE status='confirmed'`).all() as {
-      email: string
-    }[]
-  ).map((r) => r.email)
+  const store = load()
+  return Object.keys(store).filter((e) => store[e].status === 'confirmed')
 }
